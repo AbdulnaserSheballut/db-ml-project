@@ -222,8 +222,8 @@ Tarayıcıda: http://localhost:8501
 
 | `customer\_id = '...'` | Var | Bitmap Index Scan | 0.666 ms |
 
-| `contract = 'Month-to-month'` (\~%55) | Yok | Seq Scan | \~88 ms |
-
+| `contract = 'Month-to-month'` (~%55) | Yok | Seq Scan | 96.441 ms |
+| `contract = 'Month-to-month'` (~%55) | Var | Seq Scan (indeks kullanılmadı) | 115.099 ms |
 | ML eğitim sorgusu (7032 satır) | Yok | Seq Scan | 1.226 ms |
 
 
