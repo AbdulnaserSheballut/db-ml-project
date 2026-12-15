@@ -4,7 +4,7 @@
 
 \*\*Ders:\*\* Veritabanı Yönetim Sistemleri
 
-\*\*Öğrenci:\*\* ABDULNASIR ŞEBELLUT (240404928)
+\*\*Öğrenci:\*\* AbdulnaserSheballut(240404928)
 
 
 
