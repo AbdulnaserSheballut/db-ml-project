@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Mimari" id="arch1">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1300" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="machine" value="Tek makine (Windows, localhost)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1180" height="500" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="docker" value="Docker container: ml_postgres (port 5432)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="70" width="300" height="330" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="csv" value="&lt;b&gt;Veri kaynağı&lt;/b&gt;&lt;br&gt;Kaggle Telco Churn CSV&lt;br&gt;(7043 satır)" style="shape=document;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="50" y="90" width="170" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="load" value="&lt;b&gt;Yükleme betiği&lt;/b&gt;&lt;br&gt;load_data.py&lt;br&gt;(pandas + SQLAlchemy)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="50" y="300" width="170" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pg" value="&lt;b&gt;PostgreSQL 16&lt;/b&gt;&lt;br&gt;&lt;br&gt;Tablolar:&lt;br&gt;customers (7043)&lt;br&gt;predictions&lt;br&gt;model_metrics" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#ffffff;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="390" y="130" width="240" height="230" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ml" value="&lt;b&gt;ML katmanı&lt;/b&gt;&lt;br&gt;train_model.py&lt;br&gt;pandas + scikit-learn&lt;br&gt;Logistic Regression, Random Forest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="90" width="230" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ui" value="&lt;b&gt;Arayüz&lt;/b&gt;&lt;br&gt;app.py (Streamlit)&lt;br&gt;port 8501" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="1">
+          <mxGeometry x="780" y="300" width="230" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="user" value="&lt;b&gt;Kullanıcı&lt;/b&gt;&lt;br&gt;(tarayıcı)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="300" width="40" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="1. CSV okuma&lt;br&gt;(tek seferlik)" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="csv" target="load">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="2. INSERT&lt;br&gt;(SQLAlchemy / psycopg2,&lt;br&gt;TCP 5432)" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.8;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="load" target="pg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="3. SELECT (SQL)&lt;br&gt;7032 satır" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.25;" edge="1" parent="1" source="pg" target="ml">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="4. INSERT:&lt;br&gt;tahminler + metrikler" style="endArrow=classic;html=1;rounded=0;exitX=0;exitY=0.75;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#b85450;fontColor=#b85450;" edge="1" parent="1" source="ml" target="pg">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="5. SELECT / JOIN (SQL)" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.85;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="pg" target="ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e6" value="6. HTTP&lt;br&gt;localhost:8501" style="endArrow=classic;startArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;" edge="1" parent="1" source="ui" target="user">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="note" value="Dağıtım: Tek makine. PostgreSQL Docker container içinde, Python uygulamaları (ML ve Streamlit) host üzerinde çalışır. Dağıtık değildir, cache katmanı yoktur.&lt;br&gt;Veri akışı iki yönlüdür: DB → ML (3) ve ML → DB (4)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="440" width="1100" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
